@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Test</title>
+</head>
+<body>
+  <h2>Check Console Output</h2>
+  <script>
+    // Fetch the JSON file and log it to the console
+    fetch('books.json')
+      .then(response => response.json())
+      .then(data => {
+        console.log("✅ JSON data loaded:");
+        console.log(data);
+
+        // Show specific info
+        console.log("Book 1 title:", data.Books[0].title);
+        console.log("Book 2 author:", data.Books[1].author);
+      })
+      .catch(err => console.error("Error loading JSON:", err));
+  </script>
+</body>
+</html>
